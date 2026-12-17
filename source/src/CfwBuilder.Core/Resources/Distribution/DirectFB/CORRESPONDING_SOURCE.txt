@@ -1,0 +1,25 @@
+DirectFB corresponding source
+
+Developer: Lockness01
+Date: 17 December 2026
+Public core: libdirectfb-public.so, 531,448 bytes, SHA-256 0b03f1106aba596f6f54fc759f00b9c107cff62bcc76cc806d33a3fdbf8d55e2.
+Licence of the project modifications: LGPL-2.1-or-later. LSL is not applied to them.
+
+The complete applicable sources are in source/corresponding-source/graphics.
+DirectFB 1.2.7, linux-fusion 8.2.0, and SaWMan 1.4.0 are there, with upstream COPYING files and copyright notices preserved.
+PROVENANCE.txt records the Sony archives, versions, and checksums.
+LIBRARIES.txt maps every distributed graphics library to those trees.
+EXCLUSIONS.txt lists the MediaTek files removed from the Sony DirectFB archive and why the corrected public core does not need them.
+BUILD.txt and build_public.sh are the public build instructions.
+
+The modifications applied on top of DirectFB 1.2.7 are in graphics/modifications.
+layer_region.c is the resource-lifetime correction, SHA-256 dcb9a76f36cc5c64bf32d1112e785feb5ac72c98daf1c1bbbadc8bd21fa9fe16.
+system.h, system.c, and core_system.h keep the stock function-table order: GetSystemInfo, then Initialize, then Join.
+The nine public-core units and conf.h remove the MediaTek header dependency. debug-macros.diff is that change.
+
+linux/fusion.h in this directory matches linux-fusion 8.2.0.
+11,464 bytes. SHA-256 c1698184fb6d4b453802bdf199572bb981fcf90a1cc899d09994d6b3ba846e0c.
+Its notice is GPL-2.0-or-later, Copyright 2002 Convergence GmbH.
+
+The public build uses arm-linux-gnueabi-gcc, -march=armv6kz -marm -mfloat-abi=soft, a glibc 2.12.2 sysroot you supply, /lib/ld-linux.so.3, libpthread.so.0, and libdl.so.2.
+Those toolchain and system-library pieces are external. They are not files from the Sony graphics archives and they are not included here.

@@ -1,0 +1,44 @@
+Lockness01 Software Licence (LSL) v1.0
+STATUS: AGREED
+
+Copyright © 2026 Lockness01
+Developer: Lockness01
+Date: 15 December 2026
+
+This licence covers original Lockness01 software. It does not apply to GPL, LGPL, shareware, Sony, or MediaTek material.
+
+Developer confirmation, 15 December 2026: these are the intended conditions. Personal use, inspection, copying, modification, and non-commercial community redistribution are permitted. Commercial and organisational use requires prior written permission from Lockness01. This confirmation is not a completed professional legal review.
+
+Distribution approval, 16 December 2026: Lockness01 approved public distribution of the four original programs under this licence. That approval does not publish the Builder.
+
+Coverage, 17 December 2026: the covered software includes the independently owned Windows CFW Builder and the five original packaging scripts named below. The terms are unchanged.
+
+Identification, 17 December 2026: the covered software includes Homebrew 0.4.30, HB070, and subsequent versions of the original Lockness01 software released under this licence. The terms are unchanged.
+
+Terms
+1. Free personal use.
+2. Permission to inspect, copy and modify the source code.
+3. Free non-commercial community redistribution.
+4. Copyright and licence notices must be retained.
+5. Contributions back to the developer are optional.
+6. Commercial and organisational use requires prior written permission from Lockness01.
+7. Copyright © 2026 Lockness01.
+
+Covered software
+- Lockness01 CFW Builder, the independently owned Windows application, and its original source
+- sony_homebrew, Homebrew launcher 0.4.30, HB070, subsequent versions of the original Lockness01 software released under this licence, and its source
+- sony_homebrew_session.sh, the application supervisor, and the startup scripts it uses
+- dfb_shutdown_diag, the shutdown diagnostic, and its source
+- dfb_resource_stress, the resource-stress diagnostic, and its source
+- mtk_repack.py, an original Lockness01 firmware packaging script
+- sony_repack.py, an original Lockness01 firmware packaging script
+- sony_crypto.py, an original Lockness01 firmware packaging script
+- sony_container.py, an original Lockness01 firmware packaging script
+- sony_checksum.py, an original Lockness01 firmware packaging script
+
+Not covered
+- The DOOM engine and port, which remain GPL-2.0-or-later
+- The DirectFB core files, which remain LGPL-2.1-or-later
+- doom1.wad, which remains under id Software's Doom shareware terms
+- Third-party software bundled with the Builder, including Python, OpenSSL, and the .NET runtime
+- MediaTek modules, the Sony player program, Sony firmware, the stock rootfs, and key material, including keys.ukf

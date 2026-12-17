@@ -1,0 +1,15 @@
+Original Homebrew integration readiness
+
+Developer: Lockness01
+Date: 15 December 2026
+
+The four original components are internally ready. Lockness01 approved their distribution under LSL v1.0 on 16 December 2026, and the binaries are embedded. That confirmation is not a completed professional legal review, and it does not publish the Builder.
+
+sony_homebrew, sony_homebrew_session.sh, dfb_resource_stress, and dfb_shutdown_diag keep their validated hashes in the internal bundle.
+Their sources are in this Original tree.
+The session script matches the V236 integration script.
+The V236 diagnostic launchers and the share scripts they call are in runtime_v236. The older copies beside the diagnostic sources are not those files.
+The startup script, identity script, session-time script, and USB helper scripts match the V236 integration scripts.
+
+Subject to that licence approval, these four components and the V236 runtime scripts named above are the original set prepared for integration.
+A player rootfs still needs the graphics libraries and modules named in PUBLIC_INVENTORY.txt, and the distribution image does not yet install the /usr/bin paths the scripts use.

@@ -1,0 +1,22 @@
+DOOM corresponding source
+
+Developer: Lockness01
+Date: 15 December 2026
+Licence: GPL-2.0-or-later
+Binary: doom_sony, 384,960 bytes, SHA-256 4cbe2e009b5f64a89037a25e4caa0b467aecfc59789f40be2658e7b78533cc0e
+Lockness01 approved distribution of the binary on 16 December 2026. It is embedded with this source and the GPL notices.
+
+This directory is the corresponding source for that port.
+engine/ holds the C and header sources used by the public recipe, with their existing copyright notices.
+port/doomgeneric_sony.c, port/sony_doom_port.c, port/sony_doom_port.h, and port/start.S are the port. Each carries a GPL-2.0-or-later notice and a Lockness01 copyright line. Earlier comments in those files were kept.
+port/build_v236.sh is the historical build recipe. Its expected hash is the earlier comparison recorded in REPRODUCIBILITY.txt.
+The port reads /usr/bin/hb_runtime_identity.sh through hb_release_identity.c and hb_release_identity.h. Those two files are in this archive under Original/identity. The port source does not contain a firmware revision.
+Licences/GPL-2.0.txt is the licence text.
+MODIFICATIONS.txt and GPL_COMPLIANCE.txt record the port identity and the checklist.
+
+The GPL notices on the four port files are comments added after the reproduced build. No new binary was produced. The validated hash is unchanged, and this note does not claim a fresh compile.
+
+Not part of this GPL work
+doom1.wad stays under the Doom 1.9 shareware terms.
+The stock player libraries named by the recipe are not included.
+Object files are not included.

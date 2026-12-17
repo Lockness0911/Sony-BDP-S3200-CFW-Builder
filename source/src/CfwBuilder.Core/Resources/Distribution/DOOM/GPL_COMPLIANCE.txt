@@ -1,0 +1,24 @@
+DOOM GPL-2.0-or-later checklist
+
+Developer: Lockness01
+Date: 15 December 2026
+Binary: doom_sony, 384,960 bytes, SHA-256 4cbe2e009b5f64a89037a25e4caa0b467aecfc59789f40be2658e7b78533cc0e
+Licence state: Approved for GPL compliance of the source set. Public release of the binary: NotApproved. Internal readiness: Ready.
+
+Met
+The engine sources carry the GPL-2.0-or-later notice, including the Id Software and Simon Howard copyright lines.
+Licences/GPL-2.0.txt is embedded with the source.
+d_main.c calls I_PrintStartupBanner. That banner states that the program is free software under the GNU General Public License, with no warranty.
+MODIFICATIONS.txt records that the port reads the Builder release identity, and lists the port files.
+The corresponding source for the reproduced binary is the embedded engine, port, start.S, and build_v236.sh.
+LSL is not applied to these files.
+doom1.wad is not placed under this GPL notice. Its shareware terms are separate.
+The public executable contains the source and does not contain the binary.
+The internal component bundle contains the binary and points back to this source. The bundle folder alone is not a GPL conveyance.
+
+Port notices
+doomgeneric_sony.c, sony_doom_port.c, sony_doom_port.h, and start.S now carry a GPL-2.0-or-later notice and a Lockness01 copyright line. Existing comments in those files were kept. Engine copyright lines were not changed.
+These notices are comments. No new binary was built after they were added, so this checklist does not claim a new match to the validated hash.
+
+Still open for a public binary release
+Public release of doom_sony is not approved. The binary remains out of the executable.

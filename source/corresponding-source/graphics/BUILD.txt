@@ -1,0 +1,50 @@
+Public DirectFB, linux-fusion, and SaWMan build
+
+This is the public recipe for the libraries in LIBRARIES.txt. build_public.sh applies it. The script reads only this directory and the compiler and sysroot you supply. It does not read a private development tree, a firmware image, or a key file.
+
+External toolchain
+
+Compiler: arm-linux-gnueabi-gcc, invoked as CC.
+Architecture flags: -march=armv6kz -marm -mfloat-abi=soft.
+Other C flags: -O3 -ffast-math -pipe -fPIC -fexceptions -fno-stack-protector -D_TIME_BITS=32 -D_FILE_OFFSET_BITS=64.
+Dynamic linker: /lib/ld-linux.so.3.
+RUNPATH: //lib.
+The distributed libraries use ELF flags 0x5000002. Both float-ABI bits are clear, so this is the base procedure-call standard.
+
+External system libraries
+
+SYSROOT is a glibc 2.12.2 header and library tree that you supply. It is a build dependency. It is not part of this corresponding source, and it is not a file taken from the Sony graphics archives for redistribution.
+The link uses libpthread.so.0 and libdl.so.2 from that sysroot.
+The player's Linux 2.6.35 kernel tree is required only if you build the linux-fusion kernel module. Set KERNEL_SOURCE and KERNEL_BUILD to that tree. The kernel source is not included here. The userspace libraries do not link the kernel module.
+
+DirectFB core, libdirect, and libfusion
+
+build_public.sh copies DirectFB-1.2.7 and overlays modifications/ onto src/.
+configure:
+  sh ./configure --host=arm-linux-gnueabi
+    --enable-shared --disable-static
+    --enable-mtk=no --enable-jpeg=no --enable-png=no
+    --with-gfxdrivers=none --with-inputdrivers=none --enable-fbdev=no
+Then: make -C lib && make -C src.
+--enable-mtk=no is required. The MediaTek system directory is not in this tree. EXCLUSIONS.txt explains why.
+
+DirectFB input modules
+
+The lirc and ps2mouse modules are built from a second copy of the same tree so the core configure can keep --with-inputdrivers=none.
+configure uses the same flags, with --with-inputdrivers=lirc,ps2mouse.
+Then make in inputdrivers/lirc and inputdrivers/ps2mouse.
+
+libdirectfb_keyboard.so stays unbuilt. The Builder does not ship a rebuilt copy. The session path is a symlink to the stock driver in the user's firmware. keyboard.c includes the omitted MediaTek header mtk/mt85.h. EXCLUSIONS.txt records that omission. The keyboard source file is in the tree.
+
+SaWMan
+
+sh ./configure --host=arm-linux-gnueabi --enable-shared --disable-static
+Then make. That builds libsawman and wm/sawman.
+Use the same CC, CFLAGS, and SYSROOT.
+
+linux-fusion kernel module
+
+make KERNEL_SOURCE=<player kernel> KERNEL_BUILD=<player kernel> KERNEL_VERSION=2.6.35
+The Makefile's default KERNEL_SOURCE and KERNEL_BUILD are relative paths from the original Sony layout. Pass the two variables yourself. Do not rely on those defaults.
+
+The public core binary already distributed is libdirectfb-public.so, SHA-256 0b03f1106aba596f6f54fc759f00b9c107cff62bcc76cc806d33a3fdbf8d55e2. This recipe records how that library and its companions were built. Running it produces a new build from this source. A difference in a later rebuild hash does not change the source correspondence recorded in LIBRARIES.txt.

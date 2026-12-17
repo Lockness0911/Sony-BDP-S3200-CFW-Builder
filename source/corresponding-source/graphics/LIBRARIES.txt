@@ -1,0 +1,37 @@
+Distributed graphics libraries and their source
+
+Each library below is in source/src/CfwBuilder.Core/Resources/Components. The public DirectFB core is the binary in the hardware-tested V239 archive.
+
+libdirectfb-public.so
+531,448 bytes. SHA-256 0b03f1106aba596f6f54fc759f00b9c107cff62bcc76cc806d33a3fdbf8d55e2.
+Source: DirectFB-1.2.7/src, with the overlay in modifications/.
+The resource-lifetime correction is modifications/src/core/layer_region.c, SHA-256 dcb9a76f36cc5c64bf32d1112e785feb5ac72c98daf1c1bbbadc8bd21fa9fe16.
+The system function table is modifications/src/core/system.h. CoreSystemFuncs begins with GetSystemInfo, then Initialize, then Join. The two pointer-translation helpers stay as ordinary functions in system.c and return DFB_UNIMPLEMENTED. They are not slots in the table. core_system.h initialises the same order.
+
+libdirect-1.2.so.0.7.0
+Source: DirectFB-1.2.7/lib/direct. Licence: DirectFB COPYING, LGPL-2.1.
+
+libfusion-1.2.so.0.7.0
+Source: DirectFB-1.2.7/lib/fusion. Licence: DirectFB COPYING, LGPL-2.1.
+The userspace build includes linux/fusion.h from linux-fusion 8.2.0. That header is GPL-2.0-or-later. LGPL-2.1 section 3 allows the combined library to be conveyed under GPL-2.0-or-later.
+
+libsawman-1.4.so.0.0.0
+Source: sawman-1.4.0/src. Licence: sawman COPYING, LGPL-2.1.
+
+libdirectfbwm_sawman.so
+Source: sawman-1.4.0/wm/sawman. Licence: sawman COPYING, LGPL-2.1.
+
+libdirectfb_keyboard.so
+Not distributed by the Builder. The session path links to the stock driver in the user's firmware: 10,208 bytes, SHA-256 89e7e1f6e2a50ca4d862e54b593b7f6f340ef0dc2f675a007d3e51ebee440a64.
+Source of that stock driver: DirectFB-1.2.7/inputdrivers/keyboard/keyboard.c. Licence: DirectFB COPYING, LGPL-2.1.
+keyboard.c includes mtk/mt85.h. That header is MediaTek software under the buyer disclaimer and is omitted, so the public script does not rebuild this module. See EXCLUSIONS.txt. The other libraries in this list do not include it.
+
+libdirectfb_lirc.so
+Source: DirectFB-1.2.7/inputdrivers/lirc. Licence: DirectFB COPYING, LGPL-2.1.
+
+libdirectfb_ps2mouse.so
+Source: DirectFB-1.2.7/inputdrivers/ps2mouse. Licence: DirectFB COPYING, LGPL-2.1.
+
+linux-fusion 8.2.0 is the kernel module that implements the interface in fusion.h. The Builder does not distribute that kernel module. Its source is included because fusion.h is part of the conveyed libfusion build and the module is the matching kernel source from the same Sony archive.
+
+These libraries are not in the Builder: libdirectfb_mtk.so, libdirectfb_mt85.so, the JPEG provider, and the PNG provider. Their MediaTek-dependent source is excluded, as EXCLUSIONS.txt records.

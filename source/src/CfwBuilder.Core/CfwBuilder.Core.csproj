@@ -1,0 +1,28 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Version>1.0.0</Version>
+    <AssemblyName>CfwBuilder.Core</AssemblyName>
+    <RootNamespace>CfwBuilder</RootNamespace>
+    <Description>Build pipeline for the Lockness01 CFW Builder 1.0.0. Identifies CFW V10, M19.R.0241, Homebrew 0.4.30, HB070, runtime V10_HB070 for the Sony BDP-S3200.</Description>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)' == 'Release'">
+    <DebugType>none</DebugType>
+    <DebugSymbols>false</DebugSymbols>
+  </PropertyGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="Resources\Distribution\**\*">
+      <LogicalName>distribution/%(RecursiveDir)%(Filename)%(Extension)</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Remove="Resources\Distribution\DirectFB\build_core.sh" />
+    <EmbeddedResource Remove="Resources\Distribution\DirectFB\public_core\write_sources.py" />
+    <EmbeddedResource Include="..\..\corresponding-source\**\*">
+      <LogicalName>distribution/corresponding-source/%(RecursiveDir)%(Filename)%(Extension)</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Resources\Components\**\*">
+      <LogicalName>components/%(RecursiveDir)%(Filename)%(Extension)</LogicalName>
+    </EmbeddedResource>
+  </ItemGroup>
+</Project>

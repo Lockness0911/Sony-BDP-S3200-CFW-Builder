@@ -1,0 +1,27 @@
+V236 DOOM runtime scripts
+
+Developer: Lockness01
+Date: 15 December 2026
+
+The DOOM launcher reads the Builder release identity from /usr/bin/hb_runtime_identity.sh. Save, audio, and USB scripts are otherwise unchanged.
+
+sony_doom_launcher.sh
+  11,804 bytes
+  SHA-256 8a4611601f408fa61b8672a854376ebfc7177f2a34126124f07c52e57d9829bb
+sony_doom_audio_probe.sh
+  2,117 bytes
+  SHA-256 56d30873a14b67e0bfadb22472ab9072ede31005e54884bf093a189cbcbeb8a9
+sony_doom_save_fingerprint.sh
+  5,282 bytes
+  SHA-256 8c2c1f77f9482601842cd7c4823a89e7a6400c5ca2aab522394f437059364a66
+sony_doom_save_paths.sh
+  252 bytes
+  SHA-256 e955d62e4036b0fcb12e55919553b4db87c6cc2c1986d937c28485ff4abd2bcb
+sony_doom_usb_sync.sh
+  3,283 bytes
+  SHA-256 c0d3adca719921f017e04767aae37fa8b06fcf9373172558d6b2acd6c29cfff8
+
+The launcher runs /usr/bin/doom_sony and reads /usr/share/homebrew/doom/doom1.wad.
+It sources the three helper scripts beside it, plus /usr/bin/sony_homebrew_usb_storage.sh.
+These scripts are original Lockness01 runtime files. They are not part of the GPL engine.
+LSL v1.0 is the agreed licence for original Lockness01 software. It does not cover this DOOM runtime. That licence is not a completed legal review.

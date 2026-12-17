@@ -1,0 +1,44 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <UseWindowsForms>true</UseWindowsForms>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <ApplicationHighDpiMode>PerMonitorV2</ApplicationHighDpiMode>
+    <Version>1.0.0</Version>
+    <AssemblyName>Lockness01-CFW-Builder</AssemblyName>
+    <Product>Lockness01 CFW Builder</Product>
+    <Company>Lockness01</Company>
+    <Description>Unofficial Lockness01 builder for the Sony BDP-S3200. A verified run writes the hardware-tested M19.R.0241 package. CFW V10, Homebrew 0.4.30, HB070, runtime V10_HB070. The Builder creates the firmware update package; installation is performed manually by the user.</Description>
+    <RootNamespace>CfwBuilder.App</RootNamespace>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)' == 'Release'">
+    <DebugType>none</DebugType>
+    <DebugSymbols>false</DebugSymbols>
+    <PublishDir>$(MSBuildThisFileDirectory)..\..\publish\Release\</PublishDir>
+    <PublishSingleFile>true</PublishSingleFile>
+    <IncludeNativeLibrariesForSelfExtract>true</IncludeNativeLibrariesForSelfExtract>
+    <EnableCompressionInSingleFile>true</EnableCompressionInSingleFile>
+    <PublishTrimmed>false</PublishTrimmed>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\CfwBuilder.Core\CfwBuilder.Core.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="Components\README.txt" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+    <Content Include="..\..\local_toolchain\runtime\python\**\*" Link="runtime\python\%(RecursiveDir)%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="Never" />
+    <Content Include="..\..\local_toolchain\runtime\openssl\**\*" Link="runtime\openssl\%(RecursiveDir)%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="Never" />
+    <Content Include="..\..\local_toolchain\lockness01\*.py" Link="host\%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="Never" />
+    <EmbeddedResource Include="..\..\local_toolchain\runtime\python\**\*">
+      <LogicalName>bundle/runtime/python/%(RecursiveDir)%(Filename)%(Extension)</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="..\..\local_toolchain\runtime\openssl\**\*">
+      <LogicalName>bundle/runtime/openssl/%(RecursiveDir)%(Filename)%(Extension)</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="..\..\local_toolchain\lockness01\*.py">
+      <LogicalName>bundle/host/%(Filename)%(Extension)</LogicalName>
+    </EmbeddedResource>
+  </ItemGroup>
+</Project>

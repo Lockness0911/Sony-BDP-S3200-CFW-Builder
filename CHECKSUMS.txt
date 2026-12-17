@@ -1,0 +1,26 @@
+Lockness01 CFW Builder 1.0.0
+CFW V10
+Firmware M19.R.0241
+Homebrew 0.4.30
+Build HB070
+Runtime V10_HB070
+
+Lockness01-CFW-Builder.exe
+Bytes: 92446446
+SHA-256: 78fe52f697878c91459d4424e4e2f182cace4333ec4c6c2414bff09853e573b5
+
+Hardware-tested package: UPDATE_M19R0241.zip
+Bytes: 94457558
+SHA-256: 837494993da05a5d37b4281050c2abe576ee371170506ac51b83f90d5f67b609
+
+Root filesystem SHA-256: 8233fcedc90b326fc6d8cb7942786e31b14a13a0f7c1717e6e716a67480fa679
+
+Corresponding source archive: corresponding-source-gpl-lgpl-v1.0.0.zip
+Bytes: 5120177
+SHA-256: 5bbe887d9b2b1b5d367edb3093889406ed19a76532abb4f6a5fee9a70e4cc9a0
+
+The Builder generates M19.R.0241 custom firmware that has been successfully installed and hardware-tested on the Sony BDP-S3200. Hardware validation included the Homebrew Launcher, remote-control navigation, DirectFB graphics, native DOOM gameplay, USB save functionality and a 50-cycle DirectFB resource stress test.
+The final Builder reproduces that package byte for byte.
+The Builder creates the firmware update package; installation is performed manually by the user.
+
+The recorded hardware run did not cover shutdown diagnostic modes, power-off and standby, DOOM audio, a cold start with no USB stick, disc playback, or SONY_HOMEBREW.DISABLE.

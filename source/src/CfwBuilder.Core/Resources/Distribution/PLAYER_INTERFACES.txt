@@ -1,0 +1,48 @@
+Player rootfs and UPDATE interfaces
+
+Developer: Lockness01
+Date: 15 December 2026
+The public executable still accepts only the official UPDATE_M19R0181.zip. It does not assemble a player rootfs and it does not write an UPDATE.
+
+Supported by the validated supervisor
+The supervisor is sony_homebrew_session.sh. It receives the launcher path and the game path as its two arguments.
+Graphics must already exist at these paths before the launcher starts:
+/usr/local/cfw_graphics/lib/libdirectfb-1.2.so.0
+/usr/local/cfw_graphics/modules/systems/libdirectfb_mtk.so
+/usr/local/cfw_graphics/modules/gfxdrivers/libdirectfb_mt85.so
+The launcher and the game are started with LD_LIBRARY_PATH prefixed by /usr/local/cfw_graphics/lib and with DFBARGS=module-dir=/usr/local/cfw_graphics/modules.
+Launcher exit 0 leaves the session. Exit 10 starts the game argument. Exit 11 requests the original disc interface. Exits 12 and 13 run /usr/bin/sony_dfb_shutdown_diag_launcher.sh with matrix or probe. Exits 14, 15, and 16 run /usr/bin/sony_dfb_resource_stress_launcher.sh for 10, 25, and 50 cycles.
+
+Launcher link interface, from the original build script
+/lib/ld-linux.so.3
+libdirectfb-1.2.so.0.7.0
+libdirect-1.2.so.0
+libfusion-1.2.so.0
+libpthread.so.0
+libdl.so.2
+librt.so.1
+libm.so.6
+libc.so.6
+libgcc_s.so.1
+libz.so.1
+DOOM's link list is the same dynamic linker and the stock libraries, with libdirectfb-1.2.so.0.7.0, and without libdirect, libfusion, and libz on its own link line.
+
+What the public assembler currently records
+usr/bin for sony_homebrew, sony_homebrew_session.sh, sony_homebrew_start.sh, doom_sony, dfb_shutdown_diag, and dfb_resource_stress. Mode 0777, owner 1000.
+usr/bin for the V236 DOOM launcher, its four helpers, hb_runtime_identity.sh, hb_session_time.sh, sony_homebrew_usb_log.sh, and sony_homebrew_usb_storage.sh.
+usr/bin and the matching usr/share copies for the V236 diagnostic launchers. The share scripts those launchers call are under usr/share/dfb_shutdown_diag and usr/share/dfb_resource_stress. The older launcher copies are not installed.
+usr/local/cfw_graphics/lib/libdirectfb-1.2.so.0.7.0 for the library, and the same bytes again as the regular file libdirectfb-1.2.so.0. V236 does not use a symlink for that SONAME.
+usr/share/homebrew/doom/doom1.wad for the shareware WAD, mode 0777, owner 1000. That is the path sony_doom_launcher.sh passes to -iwad.
+The MediaTek modules, libdirect, libfusion, and SaWMan stay out. They are on the V236 rootfs and have no public grant. usr/etc/directfbrc is the stock player file. The homebrew.conf, doom.conf, and system.conf files on that rootfs still name M19.R.0225 and V9, so they are not installed.
+
+UPDATE generation
+Processing stops at byte 0 of each official member. On UPDATE_M19R0181.zip the four members share an 84-byte header. None begins as zip, gzip, xz, ELF, or SquashFS, and a full scan finds no SquashFS magic inside them.
+The 160-byte ID members do not contain a readable version. The player version is not a separate file in the zip.
+This application has no reader or writer for that header. It does not write MSB19-FW.BIN, the ID files, or an UPDATE archive.
+distribution.squashfs is a distribution filesystem with a 71,806,976 byte limit. It is not the player rootfs and it is not an UPDATE.
+
+Unresolved authorisation
+LSL v1.0 is the agreed licence for the original Lockness01 software named in that text. Agreeing that text is separate from approving a public release.
+Public release is not approved for the launcher, supervisor, diagnostics, DOOM binary, or DirectFB library.
+MediaTek has not granted redistribution of mt85xx_fb.h, mtk_dfb_cfg.h, libdirectfb_mtk.so, or libdirectfb_mt85.so.
+Sony has not granted redistribution of the player program, the stock rootfs, or a modified UPDATE.

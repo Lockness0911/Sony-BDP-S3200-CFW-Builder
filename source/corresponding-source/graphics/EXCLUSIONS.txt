@@ -1,0 +1,75 @@
+MediaTek files excluded from this corresponding source
+
+The Sony DirectFB 1.2.7 archive contains MediaTek files whose headers carry the MediaTek buyer disclaimer. That disclaimer says the file is provided to the buyer as-is, under California law, and it gives no public redistribution grant. Those files are omitted from this directory. This list is the complete set removed from the extracted tree.
+
+bd_inc/mt85xx_fb.h
+bd_inc/mtk_dfb_cfg.h
+bd_inc/x_typedef.h
+systems/mtk/Makefile.am
+systems/mtk/Makefile.in
+systems/mtk/mt85.c
+systems/mtk/mt85.h
+systems/mtk/mt85_primary.c
+systems/mtk/mt85_surface_pool.c
+systems/mtk/mt85_surfacemanager.c
+systems/mtk/mt85_surfacemanager.h
+systems/mtk/mt85_vt.c
+systems/mtk/mt85_vt.h
+systems/mtk/u_common.h
+systems/mtk/x_gfx_mt85_comm.h
+systems/mtk/x_memtype.h
+gfxdrivers/mt85/Makefile.am
+gfxdrivers/mt85/Makefile.in
+gfxdrivers/mt85/mt85_2d.c
+gfxdrivers/mt85/mt85_2d.h
+gfxdrivers/mt85/mt85_gfxdriver.c
+gfxdrivers/mt85/mt85_gfxdriver.h
+
+Requirement for the corrected public core
+
+The historical private build script compiled nine core units that still contained #include "bd_inc/mt85xx_fb.h". That include was inherited from the Sony tree. The corrected public core removes it.
+
+modifications/debug-macros.diff removes the include from:
+src/core/input.c
+src/core/local_surface_pool.c
+src/directfb.c
+src/display/idirectfbdisplaylayer.c
+src/display/idirectfbsurface.c
+src/display/idirectfbsurface_layer.c
+src/display/idirectfbsurface_window.c
+src/idirectfb.c
+src/windows/idirectfbwindow.c
+
+Those nine units do not use a type or macro that exists only in mt85xx_fb.h or mtk_dfb_cfg.h. input.c and directfb.c declare SKB_Flag in the C files themselves. modifications/src/misc/conf.h defines DFB_KEY_LOG, DFB_MEM_LOG, DFB_SYS_LOG, and DFB_DUMP_LOG as empty statements, so the units no longer depend on mt8530fb_dfb_debug_info from the MediaTek header.
+
+The public build passes --enable-mtk=no, --enable-jpeg=no, --enable-png=no, and --with-gfxdrivers=none. systems/mtk, gfxdrivers/mt85, and the JPEG and PNG providers are the DirectFB pieces that do include the MediaTek headers. The Builder does not distribute libdirectfb_mtk.so, libdirectfb_mt85.so, or those image providers. The stock modules remain in the firmware the user supplies.
+
+The corrected public core therefore does not require mt85xx_fb.h, mtk_dfb_cfg.h, or x_typedef.h. Those headers are excluded because they cannot be redistributed under the buyer disclaimer, and because the public libraries do not need them. There is no missing required component for the libraries listed in LIBRARIES.txt.
+
+Rebuilding libdirectfb_mtk.so or libdirectfb_mt85.so would require the omitted MediaTek sources. Those two modules are not among the distributed libraries, and their source is not added here.
+
+Keyboard module
+
+The Builder does not distribute a rebuilt libdirectfb_keyboard.so. The session path is a symlink to the stock driver that remains in the user's official firmware. Its source, inputdrivers/keyboard/keyboard.c, is included. At driver_open_device it uses the MediaTek type MT85:
+
+    MT85 *dfb_mt85 = dfb_system_data();
+    fd = dup( dfb_mt85->vt->fd );
+
+That type comes from #include <mtk/mt85.h>. In the Sony archive that header is systems/mtk/mt85.h. It carries the MediaTek buyer disclaimer and includes mt85xx_fb.h and x_gfx_mt85_comm.h. Those files are in the omitted list above. They cannot be redistributed with this publication.
+
+Rebuilding a replacement keyboard module would require that header, and there is no public grant to include it. The public script therefore builds the lirc and ps2mouse input modules and leaves the keyboard module unbuilt. The player uses the stock driver through the session symlink. The keyboard source file itself remains in the tree.
+
+The keyboard Makefile.am and Makefile.in in this public tree no longer pass -I paths for bd_inc or for Sony's BDP_Generic tree. Those paths only located the omitted headers. Removing them does not replace mt85.h.
+
+Sony and MediaTek build wrappers removed from this public tree
+
+These scripts call internal trees and toolchains. They are not the source of the distributed libraries, and the public recipe is build_public.sh.
+
+DirectFB-1.2.7/auto_build_dfb.sh
+DirectFB-1.2.7/build_dfb_8563.sh
+DirectFB-1.2.7/build_dfb_8653.sh
+DirectFB-1.2.7/build_dfb_8655.sh
+DirectFB-1.2.7/build_dfb_8658.sh
+linux-fusion-8.2.0/build-linux-fusion-8.2.0.sh
+
+Generated SaWMan files that recorded /mtkoss compiler paths were also removed: .deps entries and .o.cmd files. configure.in, the C sources, and COPYING remain.

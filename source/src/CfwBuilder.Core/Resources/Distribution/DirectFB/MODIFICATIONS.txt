@@ -1,0 +1,35 @@
+DirectFB modification notice
+
+Developer: Lockness01
+Date: 15 December 2026
+Licence: GNU Lesser General Public License, version 2.1 or any later version.
+The licence text is Licences/LGPL-2.1.txt. The copyright headers in the five source files are unchanged.
+
+These are the public V236 sources. This notice is a companion file, so those source bytes stay as validated.
+
+SHA-256
+core.c                 9804df43ddd53ff01ed46677e1fe69fd1cc1ba349bad1da6d43317a1adce059d
+core.h                 ba0d19eee94bedf18e10763c394476fcb3a2213f0d3e7dbe2044bce0cf8e1bd0
+layer_context.c        5a259b8743409047607dc877521feba803feb86be5a8b9d02627d9ba4c5cf8eb
+layers_internal.h      95e3527edcf310b81b0fbd3b8c9940c65cb400832c4b6c5e87515167981a154c
+layer_region.c         dcb9a76f36cc5c64bf32d1112e785feb5ac72c98daf1c1bbbadc8bd21fa9fe16
+
+Changes already present in those files
+core.c and core.h add dfb_core_get_layer_context().
+layers_internal.h and layer_context.c store the region by context id and layer id.
+layer_region.c is the lifetime destructor. It removes a zero reference with no new reference, and a live context takes one local fusion_ref_up before the region is removed.
+
+These five files are applied over the DirectFB 1.2.7 tree in source/corresponding-source/graphics. See CORRESPONDING_SOURCE.txt.
+
+V239 system function table
+The stock MediaTek module registers GetSystemInfo at the first slot. The Sony system.h inserted Get_offset_by_ptr and Get_ptr_by_offset ahead of it, which shifted every later call.
+graphics/modifications/src/core/system.h removes those two slots. The table begins with GetSystemInfo, then Initialize, then Join.
+system.c keeps dfb_system_get_offset_by_ptr and dfb_system_get_ptr_by_offset as ordinary functions that return DFB_UNIMPLEMENTED.
+core_system.h initialises the same order.
+SHA-256
+system.h               b5f2ce74fe4f6d3cd9bb708a3e08a1db6d8b237c3d170622bea925ca6bb78dd9
+system.c               bf26e31414b3b4476030f45268a65f5cb3d626a77c5892c140ead834902f2716
+core_system.h          84c921ad303060b6827f94aefaa7b2cf163280100259558ceeed31b6d25a445b
+
+The public-core units and conf.h are the header-dependency correction. debug-macros.diff records it.
+The libdirectfb binary is not in this folder. MediaTek modules are not included.

@@ -1,0 +1,27 @@
+Corresponding source offer
+
+The DirectFB 1.2.7, linux-fusion 8.2.0, and SaWMan 1.4.0 sources that apply to the distributed libraries are included under source/corresponding-source/graphics.
+
+They were taken from the archives Sony publishes for this player family:
+
+https://oss.sony.net/Products/Linux/Video/BDP-S1200.html
+
+Sony's notice for those archives is https://oss.sony.net/Products/Linux/notice.html. The licence inside each tree applies. This offer does not include Sony's firmware binaries.
+
+PROVENANCE.txt records the archive checksums and the upstream licence files. EXCLUSIONS.txt lists the MediaTek files that remain omitted. The corrected public core does not require those files.
+
+The project modifications are the files in graphics/modifications, and the copies kept in this DirectFB directory. layer_region.c is the resource-lifetime correction. system.h places GetSystemInfo, Initialize, and Join in that order. build_public.sh is the public build script.
+
+The public core is libdirectfb-public.so. It is the core binary in the hardware-tested V239 archive. SHA-256 0b03f1106aba596f6f54fc759f00b9c107cff62bcc76cc806d33a3fdbf8d55e2.
+
+The active payload keeps the soft-float libraries the session programs load by name. The stock MediaTek modules stay in the user's firmware and the session paths link to them. Their ELF flags are 0x5000002. Both float-ABI bits are clear, so the base procedure-call standard applies. They are ARM v6KZ and register at the same DirectFB interface versions as the public core: system ABI 9 and graphics ABI 34.
+
+The stock keyboard driver stays in the user's firmware. The session path is a symlink to that file. Rebuilding a replacement module would require mtk/mt85.h, which is omitted under the MediaTek buyer disclaimer, so the public script does not build it. The lirc and ps2mouse modules do not include that header.
+
+Included because the soft-float programs need them and the stock copies are the other ABI:
+libdirectfb-public.so, which carries the resource-lifetime fix, libdirect-1.2.so.0.7.0, libfusion-1.2.so.0.7.0, libsawman-1.4.so.0.0.0, libdirectfbwm_sawman.so, libdirectfb_lirc.so, and libdirectfb_ps2mouse.so.
+usr/etc/directfbrc sets wm=sawman. The launcher creates an IDirectFBEventBuffer. The session module directory is the one DirectFB searches, so the session keyboard path is a symlink to the stock driver.
+
+The JPEG and PNG providers are not in the payload. Their sources include the excluded MediaTek header, and the public build switches them off. libdirectfbwm_default.so, the DFIFF provider, the GIF provider, and the GIF video provider are not in the payload.
+
+The MediaTek headers, the stock libdirectfb_mtk.so and libdirectfb_mt85.so modules, and the stock keyboard driver are not in the Builder. The stock files stay in the user's firmware. The session paths are symlinks to those stock files. The stock keyboard driver is 10,208 bytes, SHA-256 89e7e1f6e2a50ca4d862e54b593b7f6f340ef0dc2f675a007d3e51ebee440a64.

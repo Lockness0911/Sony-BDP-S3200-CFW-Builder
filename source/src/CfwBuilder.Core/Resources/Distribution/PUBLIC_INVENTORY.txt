@@ -1,0 +1,55 @@
+Public V236 runtime inventory
+
+Developer: Lockness01
+Date: 15 December 2026
+Taken from the public supervisor, startup script, diagnostic launchers, and link lines. This is the set those scripts name. It is not a player image.
+
+Application binaries
+/usr/bin/sony_homebrew — validated, 29,796 bytes, SHA-256 98150911bdf3b1be5a569183c403c87e621b0cc50d50564e4d9287acdd1e7e7a. Internal bundle only.
+/usr/bin/dfb_resource_stress — validated, 17,520 bytes, SHA-256 ce8fc882996094ebca1852b97388db4573866d33b4e329a14878fce9ee28ed2e. Internal bundle only.
+/usr/bin/dfb_shutdown_diag — validated, 13,388 bytes, SHA-256 c5b051c38fb211912c26f8d7e115991e4e15332f890b1e3773ff444f2141608f. Internal bundle only.
+The DOOM game binary is started through /usr/bin/sony_doom_launcher.sh. The V236 script and its helpers are in Original/doom_runtime. doom_sony is the validated game binary, 384,960 bytes, SHA-256 4cbe2e009b5f64a89037a25e4caa0b467aecfc59789f40be2658e7b78533cc0e. Internal bundle only.
+The launcher reads the WAD at /usr/share/homebrew/doom/doom1.wad.
+
+Launch and helper scripts
+/usr/bin/sony_homebrew_start.sh — source is present. It is the runtime entry.
+/usr/bin/sony_homebrew_session.sh — validated, 3,936 bytes, SHA-256 711d606404c7144feb285f5c079fd5bc58a51d5d36695fdd647d234ea180601f. Internal bundle only.
+/usr/bin/hb_runtime_identity.sh — source is present.
+/usr/bin/hb_session_time.sh — source is present.
+/usr/bin/sony_homebrew_usb_log.sh — source is present.
+/usr/bin/sony_homebrew_usb_storage.sh — source is present.
+/usr/bin/sony_dfb_shutdown_diag_launcher.sh — source is present.
+/usr/bin/sony_dfb_resource_stress_launcher.sh — source is present.
+/usr/bin/sony_doom_launcher.sh — V236 copy in Original/doom_runtime. SHA-256 8a4611601f408fa61b8672a854376ebfc7177f2a34126124f07c52e57d9829bb.
+/usr/bin/sony_doom_audio_probe.sh — V236 copy in Original/doom_runtime.
+/usr/bin/sony_doom_save_fingerprint.sh — V236 copy in Original/doom_runtime.
+/usr/bin/sony_doom_save_paths.sh — V236 copy in Original/doom_runtime.
+/usr/bin/sony_doom_usb_sync.sh — V236 copy in Original/doom_runtime.
+The V236 diagnostic launchers and the share scripts they call are in Original/runtime_v236. The older copies under dfb_shutdown_diag and dfb_resource_stress are not those bytes.
+/usr/bin/sony_cfw_diag.sh, /usr/bin/sony_gfx_fusion_preflight.sh, /usr/bin/sony_gfx_runtime_launcher.sh, and /usr/bin/sony_platform_resume.sh are in the V236 integration tree. The startup script, session script, and launcher sources do not call them.
+
+Diagnostic share files
+/usr/share/dfb_shutdown_diag/run_all_modes.sh
+/usr/share/dfb_shutdown_diag/run_probe_modes.sh
+/usr/share/dfb_shutdown_diag/generate_combined_report.sh
+/usr/share/dfb_shutdown_diag/dfb_diag_posix.sh
+/usr/share/dfb_resource_stress/dfb_diag_posix.sh
+/usr/share/dfb_resource_stress/generate_stress_combined_report.sh
+/usr/share/dfb_resource_stress/dfb_stress_report_identity.sh
+Sources for these seven files are present. They are not in the internal binary bundle.
+
+Configuration
+The session sets DFBARGS=module-dir=/usr/local/cfw_graphics/modules on the launcher and the game. No directfbrc file is in the public snapshot.
+Runtime files named by the scripts: /dev/shm/sony_homebrew.lock and /dev/shm/sony_session.health.
+DOOM save directory named by the port: WORK/.savegame/doomsavN.dsg.
+The V236 launcher passes -iwad /usr/share/homebrew/doom/doom1.wad. The placement manifest uses that path, mode 0777, owner 1000. The DOOM launcher, its four helpers, the startup script, and the V236 diagnostic launchers are installed from that manifest. Each diagnostic launcher is also installed under its usr/share directory. The older launcher copies are not installed.
+
+Graphics and runtime modules the session checks
+/usr/local/cfw_graphics/lib/libdirectfb-1.2.so.0
+/usr/local/cfw_graphics/modules/systems/libdirectfb_mtk.so
+/usr/local/cfw_graphics/modules/gfxdrivers/libdirectfb_mt85.so
+Link lines also name libdirectfb-1.2.so.0.7.0, libdirect-1.2.so.0, libfusion-1.2.so.0, and the stock player libraries libpthread.so.0, libdl.so.2, librt.so.1, libm.so.6, libc.so.6, ld-linux.so.3, libgcc_s.so.1, and libz.so.1. The shutdown diagnostic link line omits librt and libm.
+The dynamic linker is /lib/ld-linux.so.3.
+libdirectfb_mtk.so and libdirectfb_mt85.so have no redistribution grant. The stock libraries stay on the player. The validated libdirectfb core is not in the executable.
+
+The public distribution image installs this script inventory and doom1.wad. Program binaries are placed from an internal stage. The graphics modules are not included. See UPDATE_PATH.txt.

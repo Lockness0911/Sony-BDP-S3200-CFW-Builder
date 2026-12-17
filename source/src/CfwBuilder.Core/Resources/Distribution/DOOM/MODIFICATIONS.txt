@@ -1,0 +1,17 @@
+DOOM modification notice
+
+Developer: Lockness01
+Date: 15 December 2026
+Licence: GNU General Public License, version 2 or any later version, matching the engine headers.
+The licence text is Licences/GPL-2.0.txt. No separate licence was chosen for the port files.
+
+The port reads the release identity from /usr/bin/hb_runtime_identity.sh. That file is written by the Builder. The port source does not contain a firmware revision.
+port/doomgeneric_sony.c is the DirectFB frontend for the player.
+port/sony_doom_port.c and port/sony_doom_port.h are the project port. Save games use WORK/.savegame/doomsavN.dsg.
+Audio remains deferred.
+
+engine/ contains the project's doomgeneric C and header sources. Object files and the doom_sony binary were not copied.
+port/start.S and port/build_v236.sh are included. The comparison is REPRODUCIBILITY.txt.
+The four port files carry GPL-2.0-or-later notices. See CORRESPONDING_SOURCE.txt and GPL_COMPLIANCE.txt.
+The earlier isolated build recorded in REPRODUCIBILITY.txt remains the historical comparison. The packaged binary reads /usr/bin/hb_runtime_identity.sh and is SHA-256 4cbe2e009b5f64a89037a25e4caa0b467aecfc59789f40be2658e7b78533cc0e.
+doom1.wad is embedded separately under the shareware terms, not under this GPL notice.

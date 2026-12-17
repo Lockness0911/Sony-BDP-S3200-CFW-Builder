@@ -1,0 +1,42 @@
+Graphics corresponding-source provenance
+
+These trees are the DirectFB 1.2.7, linux-fusion 8.2.0, and SaWMan 1.4.0 sources used with the libraries distributed by Lockness01 CFW Builder 1.0.0.
+
+They were extracted from the official Sony open-source archives already stored in this project's Source_Code directory. Sony publishes those archives for the BDP-S1200 player family, which is the open-source publication that covers the BDP-S3200:
+
+https://oss.sony.net/Products/Linux/Video/BDP-S1200.html
+
+Sony's notice for the archives is https://oss.sony.net/Products/Linux/notice.html. The licence file inside each tree applies. This directory does not include Sony firmware.
+
+DirectFB 1.2.7
+Sony bundle: Source_Code/DirectFB-1.2.7.tar.gz
+SHA-256: a1e55db97e5625c26f2290b6e5cb4455903547f75e356449a1e2a0575acc55ec
+Inner archive: DirectFB/DirectFB/DirectFB-1.2.7.tar.bz2
+SHA-256: 337324a168c44c9a00dce16d562bc52444a604ff3978767899f6a89163afa84f
+Version: configure.in sets DIRECTFB_MAJOR_VERSION=1, DIRECTFB_MINOR_VERSION=2, DIRECTFB_MICRO_VERSION=7.
+Licence: COPYING is the GNU Lesser General Public Licence, version 2.1, February 1999, Copyright (C) 1991, 1999 Free Software Foundation, Inc.
+The copyright and licence notices in the source files are the upstream notices.
+
+linux-fusion 8.2.0
+Inner archive, from the same Sony DirectFB bundle: DirectFB/linux-fusion/linux-fusion-8.2.0.tar.bz2
+SHA-256: 8aa1ed71deb93530d2de772c269006114efba8e6f472ff14223f1f93f6d4709e
+Version: linux/include/linux/fusion.h defines FUSION_API_MAJOR_PROVIDED 8, FUSION_API_MINOR_PROVIDED 2, FUSION_API_MICRO_PROVIDED 0. The archive name is linux-fusion-8.2.0.
+The userspace header distributed with DirectFB, DirectFB/linux/fusion.h, is byte-identical to linux/include/linux/fusion.h in this tree.
+SHA-256: c1698184fb6d4b453802bdf199572bb981fcf90a1cc899d09994d6b3ba846e0c
+11,464 bytes.
+Licence: this tree has no separate COPYING file. fusion.h is Copyright 2002 Convergence GmbH and is free software under the GNU General Public Licence, version 2 or any later version. The kernel module sources are Copyright 2002-2003 Convergence GmbH. linux/drivers/char/fusion/fusiondev.c contains MODULE_LICENSE("GPL").
+
+SaWMan 1.4.0
+Sony bundle: Source_Code/sawman-1.4.0.tar.gz
+SHA-256: c912beb1acf1803612b48fb127696258b8a1380f2cde2bb2e6c69a74436428e4
+Inner archive: sawman/sawman-1.4.0.tar.bz2
+SHA-256: 97202956d4c735372ecd3d91be54c02394502e57c64ec54acb6abd34e1fe8e9d
+Version: configure.in sets SAWMAN_MAJOR_VERSION=1, SAWMAN_MINOR_VERSION=4, SAWMAN_MICRO_VERSION=0.
+Licence: COPYING is the GNU Lesser General Public Licence, version 2.1, February 1999, Copyright (C) 1991, 1999 Free Software Foundation, Inc.
+The copyright and licence notices in the source files are the upstream notices.
+
+The Sony bundle also contains zlib, libpng, jpeg, and freetype sources. Those libraries belong to image providers that this Builder does not distribute. They are not included here. The JPEG and PNG provider sources that remain inside DirectFB are switched off by the public build because they include an excluded MediaTek header. EXCLUSIONS.txt records that decision.
+
+Generated SaWMan build output is not source. config.log, config.status, config.h, stamp-h1, libtool, the generated Makefile, sawman.pc, the build directory, and the sysroot directory were left out. config.log records another person's home directory and a MediaTek compiler prefix. setenv.sh and auto_build_sawman.sh were left out because they are Sony/MediaTek build wrappers: setenv.sh points at /mtkoss tool paths, and auto_build_sawman.sh calls a BDP_Generic tree that is not part of SaWMan. The LGPL library is built from the configure.in sources that are included.
+
+MediaTek and Sony wrapper scripts that shipped inside the archives were removed from this public tree: DirectFB auto_build_dfb.sh, build_dfb_8563.sh, build_dfb_8653.sh, build_dfb_8655.sh, build_dfb_8658.sh, and linux-fusion build-linux-fusion-8.2.0.sh. They point at internal BDP_Generic trees and /mtkoss toolchains. EXCLUSIONS.txt names them. build_public.sh is the build used for this publication.

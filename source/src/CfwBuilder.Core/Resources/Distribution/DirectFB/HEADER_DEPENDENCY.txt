@@ -1,0 +1,28 @@
+DirectFB MediaTek header dependency
+
+Developer: Lockness01
+Date: 17 December 2026
+Public core: libdirectfb-public.so, 531,448 bytes, SHA-256 0b03f1106aba596f6f54fc759f00b9c107cff62bcc76cc806d33a3fdbf8d55e2.
+
+The Sony tree compiles nine units that include bd_inc/mt85xx_fb.h, which includes mtk_dfb_cfg.h:
+src/core/input.c
+src/core/local_surface_pool.c
+src/directfb.c
+src/display/idirectfbdisplaylayer.c
+src/display/idirectfbsurface.c
+src/display/idirectfbsurface_layer.c
+src/display/idirectfbsurface_window.c
+src/idirectfb.c
+src/windows/idirectfbwindow.c
+
+Those nine files do not reference the macros or types defined by either header. input.c and directfb.c use SKB_Flag, which is declared in those C files. The historical private build script still pointed the compiler at the headers because it overlaid other files onto the unmodified Sony tree and compiled those nine units with the includes left in place.
+
+The corrected public core removes the includes. public_core/debug-macros.diff is that edit, and public_core/src holds the resulting units. src/misc/conf.h defines DFB_KEY_LOG, DFB_MEM_LOG, DFB_SYS_LOG, and DFB_DUMP_LOG as empty statements. local_surface_pool.c still allocates with D_MALLOC and releases with D_FREE.
+
+The files that do require the MediaTek headers are systems/mtk, gfxdrivers/mt85, and the JPEG and PNG image providers. The public configure line switches those off: --enable-mtk=no, --enable-jpeg=no, --enable-png=no, --with-gfxdrivers=none. The Builder does not distribute libdirectfb_mtk.so, libdirectfb_mt85.so, or those providers.
+
+The corrected public core does not require mt85xx_fb.h, mtk_dfb_cfg.h, or x_typedef.h. Those headers stay out. Their MediaTek buyer disclaimer gives no public redistribution grant. The complete omitted list is source/corresponding-source/graphics/EXCLUSIONS.txt.
+
+The system function table starts with GetSystemInfo, then Initialize, then Join, so it matches the stock MediaTek module. dfb_system_get_offset_by_ptr and dfb_system_get_ptr_by_offset return DFB_UNIMPLEMENTED and are not table slots.
+
+The session script still requires libdirectfb_mtk.so and libdirectfb_mt85.so before it starts the launcher. Those paths are symlinks to the stock modules. The stock system module registers directfb_mt85sys at ABI 9. The stock graphics module registers directfb_mt85gfx at ABI 34. Both versions match this DirectFB tree. ELF flags 0x5000002 leave both float-ABI bits clear, which is the base procedure-call standard. The session copies are not in the Builder.

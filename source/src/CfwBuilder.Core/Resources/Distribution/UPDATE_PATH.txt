@@ -1,0 +1,25 @@
+Path from the official zip to a player UPDATE
+
+Developer: Lockness01
+Date: 15 December 2026
+The public executable accepts the official UPDATE_M19R0181.zip and does not write an UPDATE.
+
+Technically implemented
+Read the zip, check the four member hashes, and leave the zip unchanged.
+Stage the one component whose public release is approved, doom1.wad.
+Write distribution.squashfs and read it back. That image is not a player rootfs.
+
+Technically not supported
+Processing stops at byte 0 of each official member. On UPDATE_M19R0181.zip the four members share an 84-byte header. None begins as zip, gzip, xz, ELF, or SquashFS, and a full scan finds no SquashFS magic inside them.
+The 160-byte ID members do not contain a readable version.
+This application has no reader or writer for that header. It does not write MSB19-FW.BIN, MSB19-FW.ID, MSB19-FW_MB.BIN, MSB19-FW_MB.ID, or an UPDATE archive.
+The SquashFS reader handles gzip SquashFS 4.0 directories, regular files, symlinks, data blocks, and fragments. It does not handle other compression ids or other inode types. That limit is not reached, because the official members never become a SquashFS image.
+
+Distribution permissions, separate from those technical gaps
+The developer confirmed the LSL v1.0 conditions. That is not a completed legal review, and the four original binaries are not approved for the public executable.
+doom_sony is GPL-2.0-or-later and its source is included. Public release of the binary is not approved.
+The two MediaTek headers and the two MediaTek modules have no public grant. A stub header was not adopted.
+Sony has not granted modification or redistribution of the player program, the stock rootfs, or a modified UPDATE.
+Private packaging programs and key material are not in this application.
+
+There is no supported end-to-end path from the official zip to a player UPDATE in this version.

@@ -1,0 +1,43 @@
+Public V236 licence map
+
+Developer: Lockness01
+Date: 15 December 2026
+
+LSL v1.0 is the agreed licence for original Lockness01 work. The text is Licences/LSL-1.0.txt. It covers the Windows CFW Builder, the four original programs, and the five packaging scripts named in that text. Lockness01 approved distribution of the four original programs on 16 December 2026. That confirmation is not a completed professional legal review, and it does not publish the Builder. Review notes are Original/LSL_REVIEW.txt.
+Licence approval, internal readiness, and public release approval are separate.
+The draft covers the launcher, supervisor, and two diagnostics. It is not applied to GPL, LGPL, or shareware material.
+Those four binaries are internally ready and stay out of the public executable.
+
+Draft, source embedded, binary not embedded
+sony_homebrew
+  Homebrew launcher. It reads the Builder release identity. Source: Original/launcher.
+  29,796 bytes. SHA-256 98150911bdf3b1be5a569183c403c87e621b0cc50d50564e4d9287acdd1e7e7a
+sony_homebrew_session.sh
+  Application supervisor. Source: Original/supervisor.
+  3,936 bytes. SHA-256 711d606404c7144feb285f5c079fd5bc58a51d5d36695fdd647d234ea180601f
+dfb_shutdown_diag
+  Shutdown diagnostic. Source: Original/dfb_shutdown_diag.
+  13,388 bytes. SHA-256 c5b051c38fb211912c26f8d7e115991e4e15332f890b1e3773ff444f2141608f
+dfb_resource_stress
+  Resource-stress diagnostic. Source: Original/dfb_resource_stress.
+  17,520 bytes. SHA-256 ce8fc882996094ebca1852b97388db4573866d33b4e329a14878fce9ee28ed2e
+
+Embedded under its own licence
+doom1.wad
+  Unmodified Doom 1.9 shareware. Terms: Licences/DOOM-1.9-SHAREWARE.txt.
+  4,196,020 bytes. SHA-256 1d7d43be501e67d927e415e0b8f3e29c3bf33075e859721816f652a526cac771
+  LSL does not apply. The file is embedded because those terms allow unpaid, unmodified distribution.
+
+Prepared under GPL-2.0-or-later, binary not embedded
+DOOM engine and port sources, including start.S and the clean build recipe.
+Comparison: DOOM/REPRODUCIBILITY.txt.
+The packaged doom_sony binary is 384,960 bytes, SHA-256 4cbe2e009b5f64a89037a25e4caa0b467aecfc59789f40be2658e7b78533cc0e. It reads the release identity file. Gameplay and save handling were not edited.
+The GPL checklist is DOOM/GPL_COMPLIANCE.txt. The binary is internally ready. Public release of the binary is not approved, so it is not embedded.
+
+Prepared under LGPL-2.1-or-later, binary not embedded
+The five DirectFB sources. See DirectFB/CORRESPONDING_SOURCE.txt.
+linux/fusion.h is included under GPL-2.0-or-later. bd_inc/mt85xx_fb.h and mtk_dfb_cfg.h are MediaTek buyer files with no public grant, and they are not included.
+The libdirectfb binary is not embedded. No matching relink is claimed.
+
+Not included
+MediaTek libdirectfb_mtk.so and libdirectfb_mt85.so, the Sony player program, the player rootfs, key material, and the private packaging programs.

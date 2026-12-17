@@ -1,0 +1,29 @@
+DOOM reproducibility comparison
+
+Developer: Lockness01
+Date: 15 December 2026
+
+Where the obsolete hash came from
+The active check in the private V236 recipe is line 24 of
+Development/Custom_Firmware/05_Stable_Releases/CFW_V10_M19R0236_STABLE/source/doom/build_v236.sh
+EXPECT="ab56bc79a8b4858d8176dea6beb81e71ebec8845335a97b04af3b92d0101faba"
+That is the V235 doom_sony hash. The private file was not modified.
+The public recipe copied that line. It did not introduce it.
+HOW_TO_BUILD.txt records the same hash under the historical V235 binaries. That line is a record, not the build check.
+
+The only recipe difference found before this correction was the output directory:
+private line 18 sets RC to the stable tree, and the public copy sets RC to the script directory.
+
+Isolated clean build
+The public sources were compiled with the public recipe, arm-linux-gnueabi-gcc 13.3.0, and the existing player sysroot.
+Work files were written under /tmp/cfw-doom-isolated. No private file was written.
+The stripped result was 384,960 bytes, SHA-256 16bc6c6c5cadc71e421de61743c628a95e66618386ed08c6d0cb8d8c581ea2b1.
+It matched the hardware-validated V236 binary byte for byte.
+The old EXPECT check reported DIFFER and printed the V236 hash. The compile was already producing the validated binary.
+
+Public correction
+The public recipe's EXPECT line now checks that V236 hash, because the build produced it.
+Lockness01 approved distribution of the binary on 16 December 2026. It is embedded with this corresponding source and the GPL notices.
+
+Licence
+The engine and the port stay under GPL-2.0-or-later. LSL is not applied to them.

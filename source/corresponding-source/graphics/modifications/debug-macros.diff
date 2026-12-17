@@ -1,0 +1,155 @@
+--- a/src/core/input.c
++++ b/src/core/input.c
+@@ -78,7 +78,6 @@
+ #include <misc/util.h>
+ 
+ #include <gfx/convert.h>
+-#include "../../bd_inc/mt85xx_fb.h"
+ 
+ extern bool SKB_Flag;
+ 
+@@ -875,7 +874,7 @@
+ #endif
+ 	if(_fb_dfb_debug_info != NULL)
+ 	{
+-	  if (DFB_KEY_DEBUG_INFO.keylog_enable)
++	  if (0)
+ 	  {
+ 		switch(device->shared->device_info.desc.type)
+ 		{
+
+--- a/src/core/local_surface_pool.c
++++ b/src/core/local_surface_pool.c
+@@ -37,7 +37,6 @@
+ #include <core/surface_pool.h>
+ 
+ #include <misc/conf.h>
+-#include <bd_inc/mt85xx_fb.h>
+ 
+ D_DEBUG_DOMAIN( Core_LocalPool,  "Core/LocalPool",  "DirectFB Core Local Pool" );
+ 
+
+--- a/src/directfb.c
++++ b/src/directfb.c
+@@ -67,7 +67,6 @@
+ #include <display/idirectfbsurface.h>
+ 
+ #include <idirectfb.h>
+-#include "../bd_inc/mt85xx_fb.h"
+ 
+ bool SKB_Flag=0;
+ 
+@@ -79,7 +78,7 @@
+ 
+ void Dump_Surface(CoreSurface *surafce,const char * function)
+ {
+-    if (DFB_DUMP_DEBUG_INFO.dump_enable)
++    if (0)
+     {             
+        char cmd[128]={0};
+        snprintf(cmd,128,"%d_surface_0x%x_%s_%d",i_num++,surafce,function);
+
+--- a/src/display/idirectfbdisplaylayer.c
++++ b/src/display/idirectfbdisplaylayer.c
+@@ -66,7 +66,6 @@
+ #include <display/idirectfbsurface_layer.h>
+ 
+ #include <misc/conf.h>
+-#include "../../bd_inc/mt85xx_fb.h"
+ 
+ D_DEBUG_DOMAIN( Layer, "IDirectFBDisplayLayer", "Display Layer Interface" );
+ 
+
+--- a/src/display/idirectfbsurface.c
++++ b/src/display/idirectfbsurface.c
+@@ -66,7 +66,6 @@
+ 
+ #include <gfx/convert.h>
+ #include <gfx/util.h>
+-#include "../../bd_inc/mt85xx_fb.h"
+ 
+ 
+ extern void Dump_Surface(CoreSurface *surafce,const char * function);
+
+--- a/src/display/idirectfbsurface_layer.c
++++ b/src/display/idirectfbsurface_layer.c
+@@ -55,7 +55,6 @@
+ #include <direct/mem.h>
+ 
+ #include <gfx/util.h>
+-#include "../../bd_inc/mt85xx_fb.h"
+ 
+ extern void Dump_Surface(CoreSurface *surafce,const char * function);
+ 
+@@ -139,7 +138,7 @@
+      D_DEBUG_AT( Surface, "  -> FLIP %4d,%4d-%4dx%4d\n", DFB_RECTANGLE_VALS_FROM_REGION( &reg ) );
+ 
+      DFB_DUMP_LOG("call %s Isurface [0x%x] \n",__FUNCTION__,thiz);
+-     if (DFB_DUMP_DEBUG_INFO.dump_enable)
++     if (0)
+      {
+         Dump_Surface(thiz,__FUNCTION__);
+      }
+
+--- a/src/display/idirectfbsurface_window.c
++++ b/src/display/idirectfbsurface_window.c
+@@ -57,7 +57,6 @@
+ #include <misc/util.h>
+ 
+ #include <gfx/util.h>
+-#include "../../bd_inc/mt85xx_fb.h"
+ 
+ extern void Dump_Surface(CoreSurface *surafce,const char * function);
+ 
+
+--- a/src/idirectfb.c
++++ b/src/idirectfb.c
+@@ -79,7 +79,6 @@
+ #include <gfx/convert.h>
+ 
+ #include <misc/conf.h>
+-#include "../bd_inc/mt85xx_fb.h"
+ 
+ #include <direct/direct.h>
+ #include <direct/interface.h>
+
+--- a/src/windows/idirectfbwindow.c
++++ b/src/windows/idirectfbwindow.c
+@@ -70,7 +70,6 @@
+ 
+ #include <windows/idirectfbwindow.h>
+ 
+-#include "../../bd_inc/mt85xx_fb.h"
+ 
+ D_DEBUG_DOMAIN( IDirectFB_Window, "IDirectFBWindow", "DirectFB Window Interface" );
+ 
+
+--- a/src/misc/conf.h
++++ b/src/misc/conf.h
+@@ -265,20 +265,11 @@
+ //DFB CLI
+ extern void *_fb_dfb_debug_info;//added by Yaoyong Ju
+ 
+-//Key Debug by CLI
+-#define DFB_KEY_DEBUG_INFO   (((mt8530fb_dfb_debug_info*)_fb_dfb_debug_info)->key)
+-#define DFB_KEY_LOG(fmt...)         do {if (DFB_KEY_DEBUG_INFO.keylog_enable) {printf("[PID:%d->TID=%lu]",getpid(),syscall(__NR_gettid));printf(fmt);}} while (0)
+-
+-//Memory Debug by CLI
+-#define DFB_MEM_DEBUG_INFO   (((mt8530fb_dfb_debug_info*)_fb_dfb_debug_info)->mem)
+-#define DFB_MEM_LOG(fmt...)         do {if (DFB_MEM_DEBUG_INFO.memlog_enable) {printf("[PID:%d->TID=%lu]",getpid(),syscall(__NR_gettid));printf(fmt);}} while (0)
+-//Systems Debug by CLI
+-#define DFB_SYS_DEBUG_INFO   (((mt8530fb_dfb_debug_info*)_fb_dfb_debug_info)->system)
+-#define DFB_SYS_LOG(fmt...)         do {if (DFB_SYS_DEBUG_INFO.syslog_enable) {printf("[PID:%d->TID=%lu]",getpid(),syscall(__NR_gettid));printf(fmt);}} while (0)
+-
+-// dump surface by CLI
+-#define DFB_DUMP_DEBUG_INFO   (((mt8530fb_dfb_debug_info*)_fb_dfb_debug_info)->dump)
+-#define DFB_DUMP_LOG(fmt...)         do {if (DFB_DUMP_DEBUG_INFO.dump_enable) {printf("[PID:%d->TID=%lu]",getpid(),syscall(__NR_gettid));printf(fmt);}} while (0)
++/* Optional CLI debug logs. These expand to nothing. */
++#define DFB_KEY_LOG(fmt...) do { } while (0)
++#define DFB_MEM_LOG(fmt...) do { } while (0)
++#define DFB_SYS_LOG(fmt...) do { } while (0)
++#define DFB_DUMP_LOG(fmt...) do { } while (0)
+ /*
+  * Allocate Config struct, fill with defaults and parse command line options
+  * for overrides. Options identified as DirectFB options are stripped out
+

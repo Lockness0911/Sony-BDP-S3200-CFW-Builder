@@ -1,0 +1,22 @@
+LSL v1.0 draft review
+
+Developer: Lockness01
+Date: 15 December 2026
+Text reviewed: Licences/LSL-1.0-DRAFT.txt on 15 December 2026. The agreed text is now Licences/LSL-1.0.txt.
+Scope: sony_homebrew, sony_homebrew_session.sh, dfb_shutdown_diag, dfb_resource_stress, and the original sources beside them.
+
+The 15 December 2026 review matched this source set. On 16 December 2026 Lockness01 approved distribution of the four programs under LSL v1.0. Internal readiness stays Ready. That component approval does not publish the Builder.
+
+No conflict found
+The four programs are original project code. Their sources do not carry GPL, LGPL, shareware, Sony, or MediaTek licence grants.
+mt85_fb_ioctl.h is a project header. It defines its own types and includes linux/fb.h. It shares the ioctl number 0x4654 with the player interface. It does not contain the MediaTek buyer disclaimer, and LSL can cover it.
+Personal use and non-commercial community redistribution in the draft do not conflict with the source. Clause 6 is a limit on commercial and organisational use, not a contradiction of the code.
+
+Developer confirmation
+On 15 December 2026 the developer confirmed the intended conditions, including prior written permission for commercial and organisational use. Personal use, modification, and non-commercial community redistribution remain permitted. That confirmation is recorded in Licences/LSL-1.0.txt. It is not a completed professional legal review. The 16 December 2026 distribution approval is separate from publication of the Builder. On 17 December 2026 the covered software list added the Windows CFW Builder and the five packaging scripts. The terms were not changed, and the draft heading was removed.
+
+The Windows Builder is branded Lockness01 CFW Builder. The Sony BDP-S3200 name is the supported-player identification, with an unofficial-project disclaimer. The validated component sources still contain their existing "Sony Homebrew" strings. Those strings were not rewritten.
+
+No other LSL conflict requires a decision. The draft was not rewritten.
+
+On 17 December 2026 the covered-software identification was updated to Homebrew 0.4.30, HB070, and subsequent versions of the original Lockness01 software released under this licence. Terms 1–7 were not changed.

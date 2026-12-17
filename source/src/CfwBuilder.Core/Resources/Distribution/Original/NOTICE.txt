@@ -1,0 +1,28 @@
+Original Lockness01 source prepared for Public V236
+
+Developer: Lockness01
+Date: 15 December 2026
+Licence: Lockness01 Software Licence (LSL) v1.0.
+The text is Licences/LSL-1.0.txt. It covers this original software, the Windows CFW Builder, and the five packaging scripts named in the licence.
+It is not applied to GPL, LGPL, or shareware files. Lockness01 approved distribution of the four original programs on 16 December 2026. That approval does not publish the Builder.
+
+These directories are source snapshots. The validated binaries are not in this folder.
+
+launcher
+  Homebrew launcher. C sources and build.sh. The program reads the Builder release identity.
+  Packaged binary: sony_homebrew, 29,796 bytes. It reads /usr/bin/hb_runtime_identity.sh.
+  SHA-256 98150911bdf3b1be5a569183c403c87e621b0cc50d50564e4d9287acdd1e7e7a
+supervisor
+  Application supervisor sony_homebrew_session.sh, 3,936 bytes.
+  SHA-256 711d606404c7144feb285f5c079fd5bc58a51d5d36695fdd647d234ea180601f
+  Also the startup script and the scripts it sources: hb_runtime_identity.sh, hb_session_time.sh, sony_homebrew_usb_log.sh, sony_homebrew_usb_storage.sh.
+dfb_shutdown_diag
+  Shutdown diagnostic source. Packaged binary 13,388 bytes. It reads the release identity file.
+  SHA-256 c5b051c38fb211912c26f8d7e115991e4e15332f890b1e3773ff444f2141608f
+dfb_resource_stress
+  Resource-stress diagnostic source. Packaged binary 17,520 bytes. It reads the release identity file.
+  SHA-256 ce8fc882996094ebca1852b97388db4573866d33b4e329a14878fce9ee28ed2e
+  mt85_fb_ioctl.h is project source for the diagnostic. It is not a MediaTek library.
+
+Lockness01 approved distribution of these four programs on 16 December 2026. The validated binaries are embedded. This is not approval to publish the Builder.
+These four programs were rebuilt so they read the release identity file in the root filesystem. Graphics libraries were not rebuilt. The hardware-tested V240 archive is unchanged.

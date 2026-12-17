@@ -1,0 +1,23 @@
+V236 diagnostic runtime scripts
+
+Developer: Lockness01
+Date: 15 December 2026
+
+These files are verbatim copies of the V236 integration scripts. The copies already under dfb_shutdown_diag and dfb_resource_stress are older and are not these bytes.
+
+sony_dfb_shutdown_diag_launcher.sh
+  SHA-256 eb95d12e3433beb38de77f40167d155bae88ff28a462f2af03eefb8b3f764dd7
+sony_dfb_resource_stress_launcher.sh
+  SHA-256 3b8445c7d42905e76ca51d0dc1681f178678de5f9bda2e485d5ea253f21efa53
+dfb_shutdown_diag/run_all_modes.sh
+  SHA-256 bdf33d4208cb7818c73731bc4bd72a30167e66cc1df17b782c976fac33d02cd4
+dfb_shutdown_diag/run_probe_modes.sh
+  SHA-256 3bc3da524b44242ada5ea1176d20b4dcb42a67178b7352102d761d07ac165362
+dfb_resource_stress/dfb_stress_report_identity.sh
+  SHA-256 8c9da078559e66ead63df13c1a1cfa64d0c67d1a303ec13a9963d9457d2e1a11
+dfb_resource_stress/generate_stress_combined_report.sh
+  SHA-256 340e6812dd309109b649d8126bf338c9704ed35f611016f75f22713e53fab0da
+
+The session calls the two launchers. Those launchers call the share scripts.
+The V236 launchers set LD_LIBRARY_PATH and DFBARGS from /usr/local/cfw_graphics.
+The older public copies do not.

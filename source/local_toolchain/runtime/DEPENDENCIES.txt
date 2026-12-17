@@ -1,0 +1,21 @@
+Portable Windows runtimes
+
+Developer: Lockness01
+Date: 15 December 2026
+These runtimes are the Python and OpenSSL copies embedded in the production executable. keys.ukf is not in this directory.
+
+Python
+Official embeddable package python-3.13.17-embed-amd64.zip from https://www.python.org/ftp/python/3.13.17/python-3.13.17-embed-amd64.zip
+SHA-256 9e35319bffedab8b36ad44d8f377cb4f1733bcec257a0b6d04d94f01486ddb38
+Installed at runtime/python. python.exe reports Python 3.13.17.
+Licence and required notices: runtime/python/LICENSE.txt, the Python Software Foundation licence shipped in that package. Keep that file with the runtime.
+
+OpenSSL
+FireDaemon OpenSSL 3.5.10 LTS ZIP for Windows, x64 binaries only.
+Download page https://www.firedaemon.com/download-firedaemon-openssl
+ZIP SHA-256 4526dede16e734b270873920ff5c49b3902bdc00c63dd8fb140e76d225553c98
+Installed at runtime/openssl: openssl.exe, libcrypto-3-x64.dll, libssl-3-x64.dll, and the ssl configuration. Debug symbols, headers, and the other CPU builds were not copied.
+openssl version reports OpenSSL 3.5.10 1 Dec 2026. AES-128-OFB is present.
+Licence and required notices: runtime/openssl/LICENSE.txt, the Apache Licence 2.0. Keep that file with the runtime. FireDaemon states that these Windows builds may be redistributed under that licence.
+
+The completed package path does not use unixtract. It is not a required dependency.
