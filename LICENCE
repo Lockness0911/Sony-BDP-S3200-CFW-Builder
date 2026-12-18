@@ -9,9 +9,9 @@ This licence covers original Lockness01 software. It does not apply to GPL, LGPL
 
 Developer confirmation, 15 December 2026: these are the intended conditions. Personal use, inspection, copying, modification, and non-commercial community redistribution are permitted. Commercial and organisational use requires prior written permission from Lockness01. This confirmation is not a completed professional legal review.
 
-Distribution approval, 16 December 2026: Lockness01 approved public distribution of the four original programs under this licence. That approval does not publish the Builder.
+Distribution approval: Lockness01 has approved public distribution of the original software identified under Covered software, including the Windows CFW Builder v1.0.0, subject to the terms of this licence.
 
-Coverage, 17 December 2026: the covered software includes the independently owned Windows CFW Builder and the five original packaging scripts named below. The terms are unchanged.
+Coverage: This licence applies to the original Lockness01 software identified below and subsequent versions explicitly released under this licence.
 
 Terms
 1. Free personal use.
@@ -24,7 +24,7 @@ Terms
 
 Covered software
 - Lockness01 CFW Builder, the independently owned Windows application, and its original source
-- sony_homebrew, Homebrew launcher 0.4.29, HB069, and its source
+- sony_homebrew, Homebrew Launcher 0.4.30, HB070, its original source, and subsequent versions released under this licence
 - sony_homebrew_session.sh, the application supervisor, and the startup scripts it uses
 - dfb_shutdown_diag, the shutdown diagnostic, and its source
 - dfb_resource_stress, the resource-stress diagnostic, and its source
