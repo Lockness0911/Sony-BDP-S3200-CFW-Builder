@@ -13,8 +13,6 @@ Distribution approval, 17 December 2026: Lockness01 has approved public distribu
 
 Coverage: This licence covers the original Lockness01 software identified below and subsequent versions released under this licence. The terms remain unchanged.
 
-Identification, 17 December 2026: the covered software includes Homebrew 0.4.30, HB070, and subsequent versions of the original Lockness01 software released under this licence. The terms are unchanged.
-
 Terms
 1. Free personal use.
 2. Permission to inspect, copy and modify the source code.
